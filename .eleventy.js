@@ -9,6 +9,7 @@ import markdownItBracketedSpans from "markdown-it-bracketed-spans";
 import markdownItContainer from "markdown-it-container";
 import jsdom from "jsdom";
 import fs from "fs";
+import admin from "./_plugins/admin.js";
 
 // Автоматическая генерация коллекций для тредов
 function setupThreadCollections(eleventyConfig) {
@@ -107,6 +108,7 @@ function glslPlugin(md) {
 }
 
 export default function (eleventyConfig) {
+  eleventyConfig.addPlugin(admin);
   eleventyConfig.addPlugin(syntaxHighlight);
   eleventyConfig.ignores.add("_docs/**/*");
   eleventyConfig.addPassthroughCopy({

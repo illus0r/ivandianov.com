@@ -1,0 +1,17 @@
+{% set admin = page | admin(threadName) %}
+<script data-source="{{ admin.source | escape }}" data-filename="{{ admin.filename | escape }}">
+(() => {
+  const data = document.currentScript.dataset;
+  const url = new URL(location.href);
+  let enabled = url.searchParams.has('edit');
+  try {
+    if (enabled) localStorage.setItem('site-admin', '1');
+    else enabled = localStorage.getItem('site-admin') === '1';
+  } catch {}
+  if (url.searchParams.has('edit')) {
+    url.searchParams.delete('edit');
+    history.replaceState(history.state, '', url);
+  }
+  if (enabled) import('/assets/js/admin.js').then(({ default: show }) => show(data));
+})();
+</script>
