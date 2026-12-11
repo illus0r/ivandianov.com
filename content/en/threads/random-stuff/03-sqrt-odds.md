@@ -2,6 +2,7 @@
 date: 2026-12-11
 draft: false
 ---
+Here's a trick with `sqrt(abs(x/(1.-x)))` used for ray direction
 
 ::: glsl editor collapsed
 float i,d,e=1.;
