@@ -7,13 +7,17 @@ export default function showAdmin({ source, filename }) {
   root.innerHTML = `<style>
     :host { position: fixed; bottom: 0; left: 0; z-index: 1000; max-width: 100%; }
     nav { display: flex; flex-wrap: wrap; align-items: center; gap: 1em; padding: .4em .6em; background: #000; color: #fff; }
-    a { color: inherit; white-space: nowrap; }
+    a { color: inherit; white-space: nowrap; text-decoration: none; }
+    button { all: unset; cursor: pointer; }
+    button:focus-visible { outline: auto; }
   </style><nav aria-label="Редактирование"></nav>`;
   const menu = root.querySelector('nav');
   const addLink = (label, href) => {
     const link = document.createElement('a');
     link.textContent = label;
     link.href = href;
+    link.target = '_blank';
+    link.rel = 'noopener';
     menu.append(link);
   };
 
